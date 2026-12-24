@@ -56,14 +56,18 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .phone{width:min(324px,100%);margin:auto;background:#0c1211;border-radius:54px;padding:10px;box-shadow:0 0 0 2px #4d6663,0 34px 60px -18px #001f1ccc}
 .screen{position:relative;aspect-ratio:1206/2622;border-radius:44px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.35}
 .screen::before{content:"";position:absolute;z-index:2;top:11px;left:50%;width:88px;height:25px;margin-left:-44px;border-radius:13px;background:#0c1211}
-.view{display:block;width:100%;height:100%;object-fit:cover}.view[hidden]{display:none}
+.view img{display:block;width:100%;height:100%;object-fit:cover}.view,.view img{height:100%}.view[hidden],.view img[hidden]{display:none}
+/* Clear buttons over the icons in the screenshots, placed as in the app */
+.switch{position:absolute;z-index:3;top:7.7%;height:6.6%;display:flex;left:62.4%;width:31%}
+#v-journal .switch{left:55.5%;width:25.4%}#v-money .switch{left:41.7%;width:39.8%}
+.switch button{all:unset;cursor:pointer;flex:1;border-radius:20px}
 .c{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 1px #0000000f}
 .c small,.dim{font-size:13px;color:var(--soft)}
 .c strong{display:block;font:500 18px/1.25 var(--serif)}
 .now small:first-child{color:var(--accent);font-weight:600}
 .dock{position:absolute;z-index:3;left:6.24%;width:61.7%;top:90.2%;height:5.05%;display:flex}
 .dock button{all:unset;cursor:pointer;flex:90;border-radius:22px}.dock [aria-selected=true]{flex:175}
-.dock button:focus-visible{outline:3px solid #00786f}
+.dock button:focus-visible,.switch button:focus-visible{outline:3px solid #00786f}
 .first .note{display:table;margin:18px auto 0;padding:6px 16px;border-radius:18px;background:var(--clay);font-size:15px;text-align:center}
 
 /* typing */
@@ -158,13 +162,31 @@ footer p{margin:34px auto 0;font-size:15px}footer .wl{font:400 24px/1.35 var(--s
       </div>
       <div>
         <div class="phone"><div class="screen">
-          <img class="view" id="v-today" src="app-today.jpg" width="804" height="1748" alt="The Today tab in Triloom: a morning walk done, coffee with Sam next in 20 minutes, a family lunch, meditation and dinner">
-          <img class="view" id="v-travel" src="app-travel.jpg" width="804" height="1748" alt="The Travel tab: a trip to Taiwan in 23 days, with a flight, hotel check-in and night market dinner on day one" hidden>
-          <img class="view" id="v-journal" src="app-journal.jpg" width="804" height="1748" alt="The Journal tab: three entries, two with photos, newest first" hidden>
-          <img class="view" id="v-money" src="app-money.jpg" width="804" height="1748" alt="The Finance tab: 8,750.50 dollars across three accounts, with recent spending and a dinner split with Sam" hidden>
+          <div class="view" id="v-today" role="tabpanel" aria-labelledby="t-today">
+            <img src="app-today.jpg" width="804" height="1748" alt="Today, Cards: a finished morning walk, coffee with Sam up next, a family lunch, meditation and dinner, as cards">
+            <img src="app-today-list.jpg" width="804" height="1748" loading="lazy" alt="Today, List: the same day as a simple list with times" hidden>
+            <img src="app-today-month.jpg" width="804" height="1748" loading="lazy" alt="Today, Month: a December calendar with dots on busy days and the 24th’s plans below" hidden>
+            <div class="switch" role="group" aria-label="Today views"><button aria-pressed="true" aria-label="Cards"></button><button aria-pressed="false" aria-label="List"></button><button aria-pressed="false" aria-label="Month"></button></div>
+          </div>
+          <div class="view" id="v-travel" role="tabpanel" aria-labelledby="t-travel" hidden>
+            <img src="app-travel.jpg" width="804" height="1748" loading="lazy" alt="Travel: a trip to Taiwan in 23 days, with a flight, hotel check-in and night market dinner on day one">
+          </div>
+          <div class="view" id="v-journal" role="tabpanel" aria-labelledby="t-journal" hidden>
+            <img src="app-journal.jpg" width="804" height="1748" loading="lazy" alt="Journal, Pages: written entries with small photos, newest first">
+            <img src="app-journal-mosaic.jpg" width="804" height="1748" loading="lazy" alt="Journal, Mosaic: entries as a grid of photos" hidden>
+            <img src="app-journal-map.jpg" width="804" height="1748" loading="lazy" alt="Journal, Map: entries pinned as photos on a map of San Francisco" hidden>
+            <div class="switch" role="group" aria-label="Journal views"><button aria-pressed="true" aria-label="Pages"></button><button aria-pressed="false" aria-label="Mosaic"></button><button aria-pressed="false" aria-label="Map"></button></div>
+          </div>
+          <div class="view" id="v-money" role="tabpanel" aria-labelledby="t-money" hidden>
+            <img src="app-money.jpg" width="804" height="1748" loading="lazy" alt="Finance, Overview: 8,750.50 dollars across BDO, BPI and cash, with recent spending and a dinner split with Sam">
+            <img src="app-money-bills.jpg" width="804" height="1748" loading="lazy" alt="Finance, Bills and people: 850 dollars left to pay in December, with rent, electricity and internet" hidden>
+            <img src="app-money-budget.jpg" width="804" height="1748" loading="lazy" alt="Finance, Budget: 342.60 dollars left to spend in December, by category" hidden>
+            <img src="app-money-flow.jpg" width="804" height="1748" loading="lazy" alt="Finance, Flow: December’s money in and out, drawn as streams" hidden>
+            <div class="switch" role="group" aria-label="Finance views"><button aria-pressed="true" aria-label="Overview"></button><button aria-pressed="false" aria-label="Bills and people"></button><button aria-pressed="false" aria-label="Budget"></button><button aria-pressed="false" aria-label="Flow"></button></div>
+          </div>
           <div class="dock" role="tablist" aria-label="Sample screens" id="dock"></div>
         </div></div>
-        <p class="note">Real screens with sample data. Tap a tab to look around.</p>
+        <p class="note">Real screens with sample data. Tap the tabs or the icons at the top.</p>
       </div>
     </div>
   </div>
@@ -291,6 +313,16 @@ footer p{margin:34px auto 0;font-size:15px}footer .wl{font:400 24px/1.35 var(--s
       show(next); $('t-' + next).focus();
     };
   });
+  // The icons at the top of a tab change its view; each tab keeps the one you picked.
+  document.querySelectorAll('.switch').forEach(bar => {
+    const views = bar.parentElement.querySelectorAll('img');
+    [...bar.children].forEach((button, i) => button.onclick = () => {
+      views.forEach((v, n) => v.hidden = n !== i);
+      [...bar.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    });
+  });
+  // Fetch the other screens once the page is up, so a tap shows them at once.
+  addEventListener('load', () => document.querySelectorAll('.view img').forEach(i => i.loading = 'eager'));
   show('today');
 
   $('lines').innerHTML = [
