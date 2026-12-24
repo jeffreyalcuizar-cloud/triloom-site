@@ -139,7 +139,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;strok
 .ask dt{font:500 22px/1.25 var(--serif)}.ask dd{margin:8px 0 0;color:var(--soft)}
 footer{background:var(--clay);color:var(--cream);text-align:center;padding:clamp(56px,8vw,96px) 20px 36px}
 footer .mark{width:min(420px,78vw);margin:0 auto 30px}
-footer p{margin:34px auto 0;font-size:15px}
+footer p{margin:34px auto 0;font-size:15px}footer .wl{font:400 24px/1.35 var(--serif);max-width:32ch;margin:0 auto 26px}
 
 @media(max-width:860px){
   .say,.wid,.priv .in{grid-template-columns:minmax(0,1fr)}
@@ -167,7 +167,7 @@ footer p{margin:34px auto 0;font-size:15px}
       <div>
         <h1>Your days, habits, memories and money, woven into one calm place</h1>
         <p>Triloom is a planner, habit tracker, travel organizer, journal and money tracker for iPhone and iPad. One app, one timeline, and nothing to sign up for.</p>
-        <div class="cta"><a class="btn store" href="#inside">Coming to the App Store</a></div>
+        <div class="cta"><a class="btn store">Join the waitlist</a><span class="soon">Coming to the App Store</span></div>
       </div>
       <div>
         <div class="phone"><div class="screen">
@@ -263,7 +263,7 @@ footer p{margin:34px auto 0;font-size:15px}
   <div><h2>Your life stays yours</h2><p class="lead">No accounts. No ads. No tracking. No servers of ours.</p></div>
   <dl>
     <dt>It lives on your iPhone</dt><dd>What you add is kept on your device, and you can lock the app with Face ID.</dd>
-    <dt>Your iCloud, never ours</dt><dd>Sync goes through your own private iCloud. We have no copy and no way to look.</dd>
+    <dt>Your iCloud, never ours</dt><dd>Sync goes through your own private iCloud. We have no copy and no way to look. <a href="privacy.html">Read the privacy policy</a></dd>
     <dt>Smart, and still private</dt><dd>Apple Intelligence runs on the device, so the clever parts don’t send your words anywhere.</dd>
   </dl>
 </div></section>
@@ -280,7 +280,7 @@ footer p{margin:34px auto 0;font-size:15px}
     <div><dt>Does it work with Apple Calendar and Reminders?</dt><dd>Yes, if you allow it. Your calendar events and reminders show on Today, and what you add or tick in Triloom is saved back.</dd></div>
     <div><dt>Do I need Apple Intelligence?</dt><dd>No. Quick add reads your words with its own rules on every iPhone. Apple Intelligence helps where it’s available.</dd></div>
     <div><dt>Can I take my data with me?</dt><dd>Yes. Back up everything to one file and restore it later.</dd></div>
-    <div><dt>Does it ever go online?</dt><dd>For iCloud sync and sharing, maps and place search, and photos of destinations and holidays. Those photos come from Wikipedia, which is sent only the name being looked up.</dd></div>
+    <div><dt>Does it ever go online?</dt><dd>For iCloud sync and sharing, maps and place search, and photos of destinations and holidays. Those photos come from Wikipedia and Wikimedia, which are sent the name or place being looked up. The <a href="privacy.html">privacy policy</a> has the details.</dd></div>
     <div><dt>Is Apple Health required?</dt><dd>No. Connect it if you’d like workouts and sleep to count toward habits, or log everything by hand.</dd></div>
   </dl>
 </div></section>
@@ -288,20 +288,26 @@ footer p{margin:34px auto 0;font-size:15px}
 
 <footer>
   <span class="mark" role="img" aria-label="Triloom"></span>
-  <a class="btn store" href="#inside">Coming to the App Store</a>
+  <p class="soon wl">Be the first to know when Triloom arrives on the App Store. We’ll email you about the launch, and nothing else.</p>
+  <a class="btn store">Join the waitlist</a>
+  <p><a href="privacy.html">Privacy policy</a> &nbsp; <a href="support.html">Support</a></p>
   <p>© 2026 Triloom. Apple, iPhone, iPad, iCloud and App Store are trademarks of Apple Inc.</p>
 </footer>
 
 <script>
 {
+  // The waitlist's Google Form link. Both "Join the waitlist" buttons open it.
+  const WAITLIST_URL = '';
   // Paste the App Store link here once the app is live. Both buttons then become "Download on the App Store".
   const APP_STORE_URL = '';
 
   const $ = id => document.getElementById(id);
   document.querySelectorAll('.store').forEach(a => {
     if (APP_STORE_URL) { a.href = APP_STORE_URL; a.textContent = 'Download on the App Store'; }
-    else a.removeAttribute('href');
+    else if (WAITLIST_URL) { a.href = WAITLIST_URL; a.target = '_blank'; a.rel = 'noopener'; }
+    else a.textContent = 'Coming to the App Store';
   });
+  if (APP_STORE_URL || !WAITLIST_URL) document.querySelectorAll('.soon').forEach(e => e.hidden = true);
 
   // Three threads a third of a turn apart, as on the app's welcome screen. Two repeats, so they loop.
   $('threads').innerHTML = ['#fe7272', '#f0b95f', '#e07a63'].map((color, i) => {
