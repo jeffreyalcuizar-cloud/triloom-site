@@ -70,6 +70,40 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .dock button:focus-visible,.switch button:focus-visible{outline:3px solid #00786f}
 .first .note{display:table;margin:18px auto 0;padding:6px 16px;border-radius:18px;background:var(--clay);font-size:15px;text-align:center}
 
+.first .note a{white-space:nowrap}
+
+/* the iPhone Duo and iPad mini */
+.big .in>p{margin-top:18px;color:var(--soft)}
+.dev{margin:clamp(40px,5vw,64px) auto 0;container-type:inline-size}
+.dev.d1{max-width:800px}.dev.d2{max-width:980px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.seg{display:flex;padding:4px;border-radius:24px;background:var(--tint)}
+.seg button,.picks button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 20px;display:flex;align-items:center;border-radius:22px;font-size:16px}
+.seg [aria-pressed=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px #0003}
+.seg button:focus-visible,.picks button:focus-visible,.hit button:focus-visible{outline:3px solid var(--accent);outline-offset:0}
+.hit{position:absolute;z-index:3;display:flex}.hit.tabs{flex-direction:column}
+.hit button{all:unset;cursor:pointer;flex:1;border-radius:1.6cqw}
+.glass{position:relative;overflow:hidden;height:100%;background:#f7fafc}
+.glass img{display:block;width:100%;height:100%;object-fit:cover}
+.picks{display:none}
+.pad{background:#0c1211;border-radius:4cqw;padding:2.6cqw;box-shadow:0 0 0 2px #4d6663,0 34px 60px -24px #001f1ccc}
+.pad .glass{border-radius:1.7cqw;aspect-ratio:1372/896}
+/* It opens like a book: the cover carries the outer screen on its front and the inner screen's left half on its back */
+.stage{display:grid;align-items:center;perspective:260cqw}
+.book{position:relative;aspect-ratio:100/71.03;transform-style:preserve-3d;transform:translateX(-25%);transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.half,.leaf,.cover{position:absolute;top:0;width:50%;height:100%}
+.half{left:50%}.leaf{left:50%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.cover{left:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.half,.cover{background:#0c1211;padding:1.2cqw;box-shadow:0 0 0 2px #4d6663}
+.front{border-radius:0 5cqw 5cqw 0;transform:translateZ(1px)}.front .glass{border-radius:1cqw 3.9cqw 3.9cqw 1cqw}
+.front .glass::after{content:"";position:absolute;left:85.7%;top:4.3%;width:8%;aspect-ratio:1;border-radius:50%;background:#000}
+.back{transform:rotateY(180deg);border-radius:5cqw 0 0 5cqw;padding-right:0;clip-path:inset(-3px 0 -3px -3px)}.back .glass{border-radius:3.9cqw 0 0 3.9cqw}
+.half{border-radius:0 5cqw 5cqw 0;padding-left:0;clip-path:inset(-3px -3px -3px 0)}.half .glass{border-radius:0 3.9cqw 3.9cqw 0}
+.back img,.half img{width:200%;max-width:none}.half img{margin-left:-100%}
+.back .glass::after,.half .glass::after{content:"";position:absolute;inset:0 0 0 auto;width:3cqw;background:linear-gradient(to left,#0000001c,#0000);pointer-events:none}
+.half .glass::after{inset:0 auto 0 0;transform:scaleX(-1)}
+.open .book{transform:none}.open .leaf{transform:rotateY(-180deg)}
+
 /* typing */
 .say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 72px;align-items:start}
 .say p{margin-top:18px;color:var(--soft)}
@@ -171,9 +205,12 @@ footer p{margin:34px auto 0;font-size:15px}footer .wl{font:400 24px/1.35 var(--s
   .fields,.looks,.ask dl{grid-template-columns:minmax(0,1fr)}
   .f:nth-child(n){padding-inline:20px}
   .lines li{grid-template-columns:36px minmax(0,1fr);gap:6px 4px}.lines q{grid-column:1/-1}.lines svg{width:32px;padding:0 3px}
+  .stage{min-height:112cqw}.book{transform:translateX(-39%) scale(1.56)}
+  .picks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .picks button{padding:0 14px;background:var(--tint)}.picks [aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:600}
   .ws{grid-template-columns:1fr 1fr}.w.m{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:reduce){.threads path{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.threads path{animation:none}.book,.leaf{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -216,13 +253,32 @@ footer p{margin:34px auto 0;font-size:15px}footer .wl{font:400 24px/1.35 var(--s
           </div>
           <div class="dock" role="tablist" aria-label="Sample screens" id="dock"></div>
         </div></div>
-        <p class="note">Real screens with sample data. Tap the tabs or the icons at the top.</p>
+        <p class="note">Real screens with sample data. Tap the tabs or the icons at the top. <a href="#devices">Try iPhone Duo and iPad</a></p>
       </div>
     </div>
   </div>
 </header>
 
 <main>
+<section class="band big" id="devices"><div class="in">
+  <h2>More screen, more of your day</h2>
+  <p>Open an iPhone Duo or turn an iPad on its side, and Triloom shows two pages at once: your day on the left, and the details beside it. Tap around, these are real screens too.</p>
+  <div class="dev d1" id="duo">
+    <div class="bar"><h3>iPhone Duo</h3><div class="seg" role="group" aria-label="iPhone Duo"><button aria-pressed="true">Closed</button><button aria-pressed="false">Open</button></div></div>
+    <div class="stage"><div class="book">
+      <div class="half" data-inner><div class="glass"><img data-src="duo-open" alt=""><div class="hit tabs" style="left:83.7%;width:12.3%;top:25.5%;height:28.7%"></div></div></div>
+      <div class="leaf">
+        <div class="cover back" data-inner><div class="glass"><img data-src="duo-open" data-alt alt=""><div class="hit views" data-at="68,26.5 62.3,21.5 50.8,33.6" style="top:2.1%;height:6.1%"></div></div></div>
+        <div class="cover front" data-outer><div class="glass"><img data-src="duo" data-alt alt=""><div class="hit tabs" style="left:83.4%;width:12.5%;top:27.7%;height:28.4%"></div><div class="hit views" data-at="49.3,27.1 43.5,21.9 31.7,34.4" style="top:2%;height:6%"></div></div></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="dev d2" id="ipad">
+    <div class="bar"><h3>iPad mini</h3></div>
+    <div class="pad"><div class="glass"><img data-src="ipad" data-alt alt=""><div class="hit tabs" style="left:93.7%;width:5%;top:31.3%;height:25.4%"></div><div class="hit views" data-at="36.8,10.9 34.5,8.8 29.7,13.8" style="top:6.1%;height:5.2%"></div></div></div>
+  </div>
+</div></section>
+
 <section class="band"><div class="in say">
   <div>
     <h2>Type it the way you’d say it</h2>
@@ -369,6 +425,65 @@ footer p{margin:34px auto 0;font-size:15px}footer .wl{font:400 24px/1.35 var(--s
   // Fetch the other screens once the page is up, so a tap shows them at once.
   addEventListener('load', () => document.querySelectorAll('.view img').forEach(i => i.loading = 'eager'));
   show('today');
+
+  // The iPhone Duo and iPad mini. Each keeps one place, so opening the Duo carries on where you were.
+  // Clear buttons sit over the app's own icons; data-at holds where each tab's view icons start and how wide they are, in %.
+  const places = [
+    ['today', 'Today', [['', 'Cards', 'the day’s plans as cards, with coffee with Sam up next'], ['-list', 'List', 'the same day as a simple list with times'], ['-month', 'Month', 'a December calendar above the day’s plans']]],
+    ['travel', 'Travel', [['', 'Itinerary', 'a trip to Taiwan in 23 days, starting with a flight to Taipei']]],
+    ['journal', 'Journal', [['', 'Pages', 'written entries with small photos, newest first'], ['-mosaic', 'Mosaic', 'entries as a grid of photos'], ['-map', 'Map', 'entries pinned as photos on a map of San Francisco']]],
+    ['money', 'Finance', [['', 'Overview', '8,750.50 dollars across three accounts, with recent spending'], ['-bills', 'Bills and people', 'rent, electricity and internet coming up'], ['-budget', 'Budget', '342.60 dollars left to spend in December, by category'], ['-flow', 'Flow', 'December’s money in and out, drawn as streams']]]
+  ];
+  const device = root => {
+    let tab = 0, turn = 0;
+    const view = [0, 0, 0, 0];
+    const pictures = [...root.querySelectorAll('img')];
+    const picks = [0, 1].map(() => root.appendChild(Object.assign(document.createElement('div'), { className: 'picks' })));
+    const fill = (box, names, on, label, choose, plain) => {
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', label);
+      if (box.dataset.names !== names.join()) {
+        box.dataset.names = names.join();
+        box.innerHTML = names.map(n => plain ? `<button>${n}</button>` : `<button aria-label="${n}"></button>`).join('');
+      }
+      [...box.children].forEach((b, i) => { b.setAttribute('aria-pressed', i === on); b.onclick = () => choose(i); });
+    };
+    const draw = async () => {
+      const [id, name, views] = places[tab], [suffix, title, about] = views[view[tab]], mine = ++turn;
+      const tabNames = places.map(p => p[1]), viewNames = views.length > 1 ? views.map(v => v[1]) : [];
+      const toTab = i => { tab = i; draw(); }, toView = i => { view[tab] = i; draw(); };
+      root.querySelectorAll('.tabs').forEach(b => fill(b, tabNames, tab, 'Screens', toTab));
+      root.querySelectorAll('.views').forEach(b => {
+        const at = b.dataset.at.split(' ')[[0, 0, 1, 2][tab]].split(',');
+        b.style.left = at[0] + '%'; b.style.width = at[1] + '%';
+        fill(b, viewNames, view[tab], name + ' views', toView);
+      });
+      fill(picks[0], tabNames, tab, 'Screens', toTab, true);
+      fill(picks[1], viewNames, view[tab], name + ' views', toView, true);
+      // Swap every picture at once, when they're ready to show.
+      const next = pictures.map(p => p.dataset.src + '-' + id + suffix + '.jpg');
+      await Promise.all(next.map(src => Object.assign(new Image(), { src }).decode().catch(() => {})));
+      if (mine !== turn) return;
+      pictures.forEach((p, i) => { p.src = next[i]; if ('alt' in p.dataset) p.alt = `${name}, ${title}: ${about}`; });
+    };
+    // Nothing loads until you're nearly there; then the rest follows, so a tap shows it at once.
+    new IntersectionObserver(([e], watch) => {
+      if (!e.isIntersecting) return;
+      watch.disconnect();
+      draw().then(() => new Set(pictures.map(p => p.dataset.src)).forEach(d =>
+        places.forEach(([id, , views]) => views.forEach(([suffix]) => { new Image().src = `${d}-${id}${suffix}.jpg`; }))));
+    }, { rootMargin: '600px' }).observe(root);
+  };
+  device($('duo')); device($('ipad'));
+  const [shut, wide] = $('duo').querySelectorAll('.seg button');
+  const fold = open => {
+    $('duo').classList.toggle('open', open);
+    shut.setAttribute('aria-pressed', !open); wide.setAttribute('aria-pressed', open);
+    $('duo').querySelectorAll('[data-inner]').forEach(e => e.inert = !open);
+    $('duo').querySelector('[data-outer]').inert = open;
+  };
+  shut.onclick = () => fold(false); wide.onclick = () => fold(true);
+  fold(false);
 
   $('lines').innerHTML = [
     ['Dinner with Maya fri 7pm at Luna', 'Event', 'Friday, 7:00 PM, Luna'],
